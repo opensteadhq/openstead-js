@@ -1,19 +1,35 @@
-# Connect JavaScript and TypeScript to Openstead Studio
+# Openstead JavaScript SDK
 
-Copy the **Project URL** and **publishable or anon key** from Studio’s Connect dialog. Use the project gateway URL, with no `/rest/v1` suffix. Keep service-role keys out of browser, mobile, and agent configurations.
+Use the Openstead client to connect JavaScript and TypeScript applications to your project's Data API, Auth, Storage, Realtime, and Edge Functions. The client uses the upstream protocol implementation for compatibility.
 
-Local preview gateway URLs only work on the Studio host. Use a host-side client during local development and a reachable HTTPS project URL for remote devices or deployed apps. Local browser apps may use loopback development origins.
+## Install
 
-Install `@supabase/supabase-js` from npm. The compatible API client takes the Openstead project endpoint directly.
+```sh
+npm install @openstead/client
+```
+
+Use `@openstead/ssr` for cookie-based sessions in Next.js and React Router.
+
+### Build the package locally
+
+From the `openstead/` directory in this repository, run `npm pack`. Then install the resulting tarball in your application:
+
+```sh
+npm install /path/to/openstead/openstead-client-0.1.0.tgz
+```
+
+## Connect to your project
+
+Copy the **Project URL** and **publishable key** from the Openstead Dashboard's **Connect** dialog. A hosted project URL looks like `https://<project-ref>.ostead.click`. Use the same URL and the project's publishable key for the client:
 
 ```js
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from '@openstead/client'
 
-const client = createClient(projectUrl, publishableKey)
-const { data, error } = await client.from('example').select('*').limit(1)
+const openstead = createClient(projectUrl, publishableKey)
+const { data, error } = await openstead.from('example').select('*').limit(1)
 if (error) throw error
 ```
 
-Use the framework’s public environment variable convention for the URL and publishable key. For server-rendered sessions, see [Studio SSR](https://github.com/openstead-tech/studio-ssr/tree/main/openstead).
+Replace `example` with a table your project exposes and the current session can read under its row-level security policies. Keep service-role keys out of browser and mobile apps. Use your framework's public environment variable convention for the project URL and publishable key.
 
-Replace `example` in sample queries with a table your project exposes and permits through RLS.
+Use `openstead.auth` for sessions, `openstead.storage` for files, `openstead.channel()` for Realtime, and `openstead.functions.invoke()` to call Edge Functions.

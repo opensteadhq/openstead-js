@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from '@openstead/client'
 
 const { OPENSTEAD_URL, OPENSTEAD_PUBLISHABLE_KEY, OPENSTEAD_CHECK_TABLE } = process.env
 if (!OPENSTEAD_URL || !OPENSTEAD_PUBLISHABLE_KEY || !OPENSTEAD_CHECK_TABLE) {

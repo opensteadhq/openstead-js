@@ -1,34 +1,12 @@
-<br />
-<p align="center">
-  <a href="https://supabase.io">
-        <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/supabase/supabase/master/packages/common/assets/images/supabase-logo-wordmark--dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/supabase/supabase/master/packages/common/assets/images/supabase-logo-wordmark--light.svg">
-      <img alt="Supabase Logo" width="300" src="https://raw.githubusercontent.com/supabase/supabase/master/packages/common/assets/images/logo-preview.jpg">
-    </picture>
-  </a>
+# Openstead JavaScript SDK
 
-  <h1 align="center">Supabase JS SDK</h1>
+Connect JavaScript and TypeScript applications to your Openstead project with `@openstead/client`. Use `@openstead/ssr` for request-scoped and browser clients that need cookie-backed sessions.
 
-  <p align="center">
-    <a href="https://supabase.com/docs/guides/getting-started">Guides</a>
-    ·
-    <a href="https://supabase.com/docs/reference/javascript/introduction">Reference Docs</a>
-  </p>
-</p>
+[Install and connect to a project](./openstead/README.md) · [Openstead documentation](https://openstead.tech/docs) · [npm package](https://www.npmjs.com/package/@openstead/client)
 
-<div align="center">
+## Upstream libraries
 
-[![Build](https://github.com/supabase/supabase-js/workflows/CI/badge.svg)](https://github.com/supabase/supabase-js/actions?query=branch%3Amaster)
-[![Package](https://img.shields.io/npm/v/@supabase/supabase-js)](https://www.npmjs.com/package/@supabase/supabase-js)
-[![License: MIT](https://img.shields.io/npm/l/@supabase/supabase-js)](#-license)
-[![pkg.pr.new](https://pkg.pr.new/badge/supabase/supabase-js)](https://pkg.pr.new/~/supabase/supabase-js)
-
-</div>
-
-## 📦 Libraries
-
-This monorepo contains the complete suite of Supabase JavaScript SDK:
+Openstead uses the upstream Supabase protocol libraries for compatibility. The remaining sections document those libraries and their development workflow.
 
 | Library                                                    | Description                           |
 | ---------------------------------------------------------- | ------------------------------------- |

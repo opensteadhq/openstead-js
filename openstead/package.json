@@ -1,1 +1,34 @@
-{"name":"@openstead-local/js-connect-check","private":true,"type":"module","dependencies":{"@supabase/supabase-js":"2.120.0"}}
+{
+  "name": "@openstead/client",
+  "version": "0.1.0",
+  "description": "JavaScript and TypeScript client for Openstead projects",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/opensteadhq/openstead-js/tree/master/openstead",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/opensteadhq/openstead-js.git",
+    "directory": "openstead"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js",
+      "require": "./index.cjs"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.cjs",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0"
+  },
+  "main": "./index.cjs"
+}
